@@ -5,6 +5,7 @@ export default function Countdown() {
 new Date()
 const [time, setTime] = useState<Date>(new Date())
 const [isMounted, setMounted] = useState<Boolean>(false)
+//! placeholder to test countdown
 const target = {
     year : 2025,
     month : 11,
@@ -44,7 +45,7 @@ const countdownTimer = useMemo<string>(() => {
     // const second = Math.floor((diff -(day * 1000 * 60 * 60 * 24) - (hour * 1000 * 60 * 60) - (minute  *1000 *60) ) / 1000)
     
     return `
-    ${day.toString().padStart(2,"0")}:${hour.toString().padStart(2,"0")}:${minute.toString().padStart(2,"0")}:${second.toString().padStart(2,"0")}
+    ${day.toString().padStart(2,"0")} Days:${hour.toString().padStart(2,"0")} Hours:${minute.toString().padStart(2,"0")} Minutes:${second.toString().padStart(2,"0")} Seconds
     `
 },[time,isMounted])
 
@@ -58,9 +59,15 @@ useEffect(() => {
 })
 
     return (
-        <div className="flex items-center justify-center h-screen">
-            {/* {formattedTime} */}
-            {countdownTimer}
+        <div>
+            <div>
+            <p>Current Time:</p>
+            <p>{formattedTime}</p> 
+            </div>
+            <div>
+            <p>Countdown:</p>
+            <p>{countdownTimer}</p>
+            </div>
         </div>
     )
 }
